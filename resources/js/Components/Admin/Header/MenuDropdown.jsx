@@ -1,7 +1,11 @@
 // import Link
 import { Link } from "@inertiajs/react";
 
-export default function MenuDropdown({ item, filteredDropdown, closeDropdown }) {
+export default function MenuDropdown({
+    item,
+    filteredDropdown,
+    closeDropdown,
+}) {
     return (
         <div className="absolute left-0 z-20 w-72 py-2 mt-5 origin-top-left bg-white rounded-xl shadow-xl border border-gray-200">
             <div className="px-4 py-3 border-b border-gray-100 bg-gray-50/50">

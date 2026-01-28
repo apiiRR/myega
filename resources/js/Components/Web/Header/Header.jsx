@@ -1,23 +1,25 @@
 // import Link
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 
 // import usePage dari Inertia
 import { usePage } from "@inertiajs/react";
 
 // import useState untuk mobile menu
-import { useState } from 'react';
+import { useState } from "react";
 
 // import component DesktopMenu
-import DesktopMenu from './DesktopMenu';
+import DesktopMenu from "./DesktopMenu";
 
 // import component MobileMenu
-import MobileMenu from './MobileMenu';
+import MobileMenu from "./MobileMenu";
 
 // import component MobileMenuButton
-import MobileMenuButton from './MobileMenuButton';
+import MobileMenuButton from "./MobileMenuButton";
+
+// import icon dari lucide-react
+import { Building2 } from "lucide-react";
 
 export default function Header() {
-
     // get page props "settings" dan "auth"
     const { settings, auth } = usePage().props;
 
@@ -35,10 +37,9 @@ export default function Header() {
                                 <div className="relative">
                                     <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg"></div>
                                     <div className="relative w-10 h-10 flex items-center justify-center">
-                                        <img
-                                            src={settings.village_logo ? `/storage/settings/${settings.village_logo}` : `/images/logo/logo-jbg.png`}
-                                            alt="Logo"
-                                            className="w-8 h-8"
+                                        <Building2
+                                            size={28}
+                                            className="text-blue-600"
                                         />
                                     </div>
                                 </div>
@@ -73,5 +74,5 @@ export default function Header() {
                 />
             </div>
         </header>
-    )
+    );
 }

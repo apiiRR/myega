@@ -4,9 +4,11 @@ import hasAnyPermission from '@/Utils/Permission';
 // import icons
 import {
     FileText,
+    MailPlus,
     Inbox,
     CheckSquare,
     Users,
+    UserStar,
     UserCog,
     Settings,
     Key,
@@ -28,12 +30,26 @@ export const menuItems = [
                 description: "Kelola jenis-jenis surat",
                 permissions: ['letter-templates.index']
             },
-            { 
-                name: "Data Penduduk", 
-                href: "/admin/residents",
+            // { 
+            //     name: "Data Penduduk", 
+            //     href: "/admin/residents",
+            //     icon: Users,
+            //     description: "Data warga desa",
+            //     permissions: ['residents.index']
+            // },
+            {
+                name: "Directorates",
+                href: "/admin/directorates",
+                icon: UserStar,
+                description: "Pengaturan direktorat",
+                permissions: ['directorates.index'],
+            },
+            {
+                name: "Divisions",
+                href: "/admin/divisions",
                 icon: Users,
-                description: "Data warga desa",
-                permissions: ['residents.index']
+                description: "Pengaturan divisi",
+                permissions: ['divisions.index'],
             },
         ],
     },
@@ -42,26 +58,33 @@ export const menuItems = [
         icon: FileText,
         permissions: ['letters.index', 'letters-done.index'],
         dropdown: [
+            // { 
+            //     name: "Ajukan Surat Baru", 
+            //     href: "/admin/letters",
+            //     icon: MailPlus,
+            //     description: "Buat permohonan surat baru",
+            //     permissions: ['letter-templates.index']
+            // },
             { 
-                name: "Surat Masuk", 
-                href: "/admin/letters",
-                icon: Inbox,
-                description: "Surat yang baru masuk",
-                permissions: ['letters.index']
+                name: "Master Surat", 
+                href: "/admin/letter-templates",
+                icon: FileText,
+                description: "Kelola jenis-jenis surat",
+                permissions: ['letter-templates.index']
             },
             { 
-                name: "Surat Selesai", 
+                name: "Riwayat Surat", 
                 href: "/admin/letter-completeds",
                 icon: CheckSquare,
-                description: "Surat yang telah selesai",
+                description: "Riwayat semua surat",
                 permissions: ['letter-completeds.index']
             },
         ],
     },
     {
-        name: "User Management",
-        icon: UserCog,
-        permissions: ['roles.index', 'permissions.index', 'users.index'],
+        name: "Settings",
+        icon: Settings,
+        permissions: ['roles.index', 'permissions.index', 'users.index', 'settings.index'],
         dropdown: [
             { 
                 name: "Roles", 
@@ -84,15 +107,22 @@ export const menuItems = [
                 description: "Kelola data pengguna",
                 permissions: ['users.index']
             },
+            {
+                name: "Settings",
+                href: "/admin/settings",
+                icon: Settings,
+                description: "Pengaturan sistem aplikasi",
+                permissions: ['settings.index'],
+            },
         ],
     },
-    {
-        name: "Settings",
-        icon: Settings,
-        href: "/admin/settings",
-        permissions: ['settings.index'],
-        description: "Pengaturan sistem aplikasi",
-    },
+    // {
+    //     name: "Settings",
+    //     icon: Settings,
+    //     href: "/admin/settings",
+    //     permissions: ['settings.index'],
+    //     description: "Pengaturan sistem aplikasi",
+    // },
 ];
 
 // Filter menu items berdasarkan permission

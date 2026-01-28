@@ -49,6 +49,12 @@ Route::prefix('admin')->name('admin.')->group(function() {
         // route resource untuk user
         Route::resource('/users', App\Http\Controllers\Admin\UserController::class);
 
+        // route resource untuk user
+        Route::resource('/directorates', App\Http\Controllers\Admin\DirectorateController::class);
+
+        // route resource untuk user
+        Route::resource('/divisions', App\Http\Controllers\Admin\DivisionController::class);
+
         // route residents import
         Route::get('/residents/import', [App\Http\Controllers\Admin\ResidentController::class, 'import'])
             ->name('residents.import');

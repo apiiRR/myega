@@ -1,14 +1,20 @@
 // import Link dari inertiajs
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 
 // import useState dari react
-import { useState } from 'react';
+import { useState } from "react";
 
 // import icons
-import { LayoutDashboard, UserLock, Mail, ChevronDown, FileText, FolderOpen } from 'lucide-react';
+import {
+    LayoutDashboard,
+    UserLock,
+    Mail,
+    ChevronDown,
+    FileText,
+    FolderOpen,
+} from "lucide-react";
 
 export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
-
     // state untuk dropdown surat
     const [suratDropdownOpen, setSuratDropdownOpen] = useState(false);
 
@@ -17,7 +23,6 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
 
     // fungsi untuk menutup menu saat link diklik
     const handleLinkClick = () => {
-
         // tutup menu
         setIsMenuOpen(false);
 
@@ -43,21 +48,25 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
                         {/* Dropdown Surat – Mobile */}
                         <div className="space-y-1">
                             <button
-                                onClick={() => setSuratDropdownOpen(!suratDropdownOpen)}
-                                className={`inline-flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 hover:bg-gray-50 hover:text-gray-900 border ${suratDropdownOpen
-                                    ? "bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-blue-200"
-                                    : "border-transparent hover:border-gray-200 text-gray-700"
-                                    }`}
+                                onClick={() =>
+                                    setSuratDropdownOpen(!suratDropdownOpen)
+                                }
+                                className={`inline-flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 hover:bg-gray-50 hover:text-gray-900 border ${
+                                    suratDropdownOpen
+                                        ? "bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-blue-200"
+                                        : "border-transparent hover:border-gray-200 text-gray-700"
+                                }`}
                             >
                                 <div className="flex items-center">
                                     <Mail className="size-5 mr-3" />
                                     SURAT
                                 </div>
                                 <ChevronDown
-                                    className={`size-5 transition-transform duration-200 ${suratDropdownOpen
-                                        ? "rotate-180 text-blue-600"
-                                        : "text-gray-400"
-                                        }`}
+                                    className={`size-5 transition-transform duration-200 ${
+                                        suratDropdownOpen
+                                            ? "rotate-180 text-blue-600"
+                                            : "text-gray-400"
+                                    }`}
                                 />
                             </button>
 
@@ -74,8 +83,12 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
                                             <FileText className="size-4 text-blue-600" />
                                         </div>
                                         <div>
-                                            <div className="font-medium text-gray-900">Ajukan Surat Baru</div>
-                                            <div className="text-xs text-gray-500 mt-0.5">Buat permohonan surat baru</div>
+                                            <div className="font-medium text-gray-900">
+                                                Ajukan Surat Baru
+                                            </div>
+                                            <div className="text-xs text-gray-500 mt-0.5">
+                                                Buat permohonan surat baru
+                                            </div>
                                         </div>
                                     </Link>
 
@@ -89,8 +102,12 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
                                             <FolderOpen className="size-4 text-emerald-600" />
                                         </div>
                                         <div>
-                                            <div className="font-medium text-gray-900">Surat Saya</div>
-                                            <div className="text-xs text-gray-500 mt-0.5">Lihat semua surat Anda</div>
+                                            <div className="font-medium text-gray-900">
+                                                Surat Saya
+                                            </div>
+                                            <div className="text-xs text-gray-500 mt-0.5">
+                                                Lihat semua surat Anda
+                                            </div>
                                         </div>
                                     </Link>
                                 </div>
@@ -99,7 +116,7 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
 
                         {/* Logout – Mobile */}
                         <Link
-                            href="/resident/logout"
+                            href="/admin/logout"
                             method="post"
                             as="button"
                             onClick={handleLinkClick}
@@ -113,7 +130,7 @@ export default function MobileMenu({ isMenuOpen, setIsMenuOpen, auth }) {
                     <>
                         {/* Login – Mobile */}
                         <Link
-                            href={route('resident.login.index')}
+                            href="/admin/login"
                             onClick={handleLinkClick}
                             className="inline-flex items-center px-4 py-3 text-sm font-medium rounded-xl bg-white text-gray-900 hover:bg-gray-50 transition-all duration-200 border border-gray-200"
                         >

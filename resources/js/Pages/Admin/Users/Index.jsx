@@ -8,7 +8,7 @@ import LayoutAdmin from "@/Layouts/LayoutAdmin";
 import hasAnyPermission from "@/Utils/Permission";
 
 // import icons
-import { Edit } from "lucide-react";
+import { Edit, Upload, Download } from "lucide-react";
 
 // import component PageHeader
 import PageHeader from "@/Shared/PageHeader";
@@ -26,7 +26,6 @@ import Pagination from "@/Shared/Pagination";
 import Delete from "@/Shared/Delete";
 
 export default function UsersIndex() {
-
     // destruct props "users"
     const { users } = usePage().props;
 
@@ -34,7 +33,6 @@ export default function UsersIndex() {
         <>
             <Head title={`Users - ${import.meta.env.VITE_APP_NAME}`} />
             <LayoutAdmin>
-
                 {/* Header */}
                 <div className="mb-8">
                     <PageHeader
@@ -49,8 +47,28 @@ export default function UsersIndex() {
 
                 {/* Card */}
                 <div className="p-6 bg-white rounded-xl shadow-sm">
+                    {/* Extra Action */}
+                    <div className="flex items-center gap-2 mb-3">
+                        {/* Export */}
+                        <a
+                            href="/admin/residents/export"
+                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100"
+                        >
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Excel
+                        </a>
 
-                    <Search URL={'/admin/users'} />
+                        {/* Import */}
+                        <Link
+                            href="/admin/residents/import"
+                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100"
+                        >
+                            <Upload className="w-4 h-4 mr-2" />
+                            Import Excel
+                        </Link>
+                    </div>
+
+                    <Search URL={"/admin/users"} />
 
                     {/* Table */}
                     <div className="overflow-x-auto border border-gray-200 rounded-lg mt-5">
@@ -77,9 +95,14 @@ export default function UsersIndex() {
                             <tbody className="bg-white divide-y divide-gray-200">
                                 {users && users.data.length > 0 ? (
                                     users.data.map((user, index) => (
-                                        <tr key={user.id} className="hover:bg-gray-50">
+                                        <tr
+                                            key={user.id}
+                                            className="hover:bg-gray-50"
+                                        >
                                             <td className="px-6 py-4 text-sm font-medium text-gray-900">
-                                                {++index + (users.current_page - 1) * users.per_page}
+                                                {++index +
+                                                    (users.current_page - 1) *
+                                                        users.per_page}
                                             </td>
                                             <td className="px-6 py-4 text-sm text-gray-900">
                                                 {user.name}
@@ -89,25 +112,35 @@ export default function UsersIndex() {
                                             </td>
                                             <td className="px-6 py-4 text-sm text-gray-700">
                                                 {user.roles.length > 0
-                                                    ? user.roles.map(role => role.name).join(', ')
-                                                    : '-'}
+                                                    ? user.roles
+                                                          .map(
+                                                              (role) =>
+                                                                  role.name,
+                                                          )
+                                                          .join(", ")
+                                                    : "-"}
                                             </td>
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center space-x-2">
-                                                    {
-                                                        hasAnyPermission(['users.edit']) &&
-                                                            <Link
-                                                                href={`/admin/users/${user.id}/edit`}
-                                                                className="inline-flex items-center p-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg"
-                                                                title="Edit"
-                                                            >
-                                                                <Edit className="w-4 h-4" />
-                                                            </Link>
-                                                    }
-                                                    {
-                                                        hasAnyPermission(['users.delete']) &&
-                                                            <Delete URL={'/admin/users'} id={user.id} />
-                                                    }
+                                                    {hasAnyPermission([
+                                                        "users.edit",
+                                                    ]) && (
+                                                        <Link
+                                                            href={`/admin/users/${user.id}/edit`}
+                                                            className="inline-flex items-center p-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg"
+                                                            title="Edit"
+                                                        >
+                                                            <Edit className="w-4 h-4" />
+                                                        </Link>
+                                                    )}
+                                                    {hasAnyPermission([
+                                                        "users.delete",
+                                                    ]) && (
+                                                        <Delete
+                                                            URL={"/admin/users"}
+                                                            id={user.id}
+                                                        />
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>
@@ -127,9 +160,7 @@ export default function UsersIndex() {
                     <div className="my-3">
                         <Pagination links={users.links} />
                     </div>
-
                 </div>
-
             </LayoutAdmin>
         </>
     );

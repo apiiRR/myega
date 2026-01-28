@@ -2,20 +2,19 @@
 import { useState } from "react";
 
 //import Head, Link, useForm dari inertiajs
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from "@inertiajs/react";
 
 //import layout auth
-import LayoutAuth from '@/Layouts/LayoutAuth';
+import LayoutAuth from "@/Layouts/LayoutAuth";
 
 //import icons
-import { MoveLeft, Eye, EyeOff, Mail, Lock, LogIn } from 'lucide-react';
+import { MoveLeft, Eye, EyeOff, Mail, Lock, LogIn, User } from "lucide-react";
 
 export default function Login() {
-
     //destruct useForm
     const { data, setData, post, processing, errors } = useForm({
-        email: '',
-        password: ''
+        username: "",
+        password: "",
     });
 
     //state "showPassword"
@@ -24,10 +23,10 @@ export default function Login() {
     //function "loginHandler"
     const loginHandler = async (e) => {
         e.preventDefault();
-        
+
         //fetch to login
-        post('/admin/login');
-    }
+        post("/admin/login");
+    };
 
     return (
         <>
@@ -50,7 +49,8 @@ export default function Login() {
                                     Selamat Datang
                                 </h1>
                                 <p className="text-gray-600">
-                                    Masuk ke akun Anda untuk mengakses Aplikasi Surat Desa
+                                    Masuk ke akun Anda untuk mengakses Aplikasi
+                                    Surat Desa
                                 </p>
                             </div>
 
@@ -58,24 +58,28 @@ export default function Login() {
                                 {/* Email Field */}
                                 <div>
                                     <label className="block mb-2 text-sm font-medium text-gray-700">
-                                        Email
+                                        Username
                                     </label>
                                     <div className="relative">
                                         <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                            <Mail className="w-5 h-5 text-gray-400" />
+                                            <User className="w-5 h-5 text-gray-400" />
                                         </div>
-                                        <input 
-                                            type="email" 
-                                            placeholder="contoh@gmail.com"
-                                            value={data.email}
-                                            onChange={(e) => setData('email', e.target.value)}
+                                        <input
+                                            type="text"
+                                            placeholder="john"
+                                            value={data.username}
+                                            onChange={(e) =>
+                                                setData(
+                                                    "username",
+                                                    e.target.value,
+                                                )
+                                            }
                                             className="w-full pl-10 pr-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all duration-200 hover:bg-white"
-                                            
                                         />
                                     </div>
-                                    {errors.email && (
+                                    {errors.username && (
                                         <p className="mt-2 text-sm text-red-600">
-                                            {errors.email}
+                                            {errors.username}
                                         </p>
                                     )}
                                 </div>
@@ -98,16 +102,26 @@ export default function Login() {
                                             <Lock className="w-5 h-5 text-gray-400" />
                                         </div>
                                         <input
-                                            type={showPassword ? "text" : "password"}
+                                            type={
+                                                showPassword
+                                                    ? "text"
+                                                    : "password"
+                                            }
                                             placeholder="Masukkan password"
                                             value={data.password}
-                                            onChange={(e) => setData('password', e.target.value)}
+                                            onChange={(e) =>
+                                                setData(
+                                                    "password",
+                                                    e.target.value,
+                                                )
+                                            }
                                             className="w-full pl-10 pr-12 py-3 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all duration-200 hover:bg-white"
-                                            
                                         />
                                         <button
                                             type="button"
-                                            onClick={() => setShowPassword(!showPassword)}
+                                            onClick={() =>
+                                                setShowPassword(!showPassword)
+                                            }
                                             className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-700 transition-colors duration-200"
                                         >
                                             {showPassword ? (
@@ -126,28 +140,46 @@ export default function Login() {
 
                                 {/* Remember Me */}
                                 <div className="flex items-center">
-                                    <input 
-                                        type="checkbox" 
+                                    <input
+                                        type="checkbox"
                                         id="remember"
                                         className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                                     />
-                                    <label htmlFor="remember" className="block ml-3 text-sm text-gray-700">
+                                    <label
+                                        htmlFor="remember"
+                                        className="block ml-3 text-sm text-gray-700"
+                                    >
                                         Ingat saya
                                     </label>
                                 </div>
 
                                 {/* Submit Button */}
                                 <div>
-                                    <button 
-                                        type="submit" 
+                                    <button
+                                        type="submit"
                                         disabled={processing}
-                                        className={`w-full px-4 py-3 text-sm font-semibold text-white rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${processing ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 shadow hover:shadow-md'}`}
+                                        className={`w-full px-4 py-3 text-sm font-semibold text-white rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${processing ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700 shadow hover:shadow-md"}`}
                                     >
                                         {processing ? (
                                             <span className="flex items-center justify-center">
-                                                <svg className="w-5 h-5 mr-3 animate-spin" fill="none" viewBox="0 0 24 24">
-                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                <svg
+                                                    className="w-5 h-5 mr-3 animate-spin"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <circle
+                                                        className="opacity-25"
+                                                        cx="12"
+                                                        cy="12"
+                                                        r="10"
+                                                        stroke="currentColor"
+                                                        strokeWidth="4"
+                                                    ></circle>
+                                                    <path
+                                                        className="opacity-75"
+                                                        fill="currentColor"
+                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                    ></path>
                                                 </svg>
                                                 Memproses...
                                             </span>
@@ -160,18 +192,18 @@ export default function Login() {
                                     </button>
                                 </div>
                             </form>
-
                         </div>
 
                         {/* Footer */}
                         <div className="mt-8 text-center">
                             <p className="text-xs text-gray-500">
-                                © {new Date().getFullYear()} Aplikasi Surat Desa. Hak Cipta Dilindungi.
+                                © {new Date().getFullYear()} Aplikasi Surat
+                                Desa. Hak Cipta Dilindungi.
                             </p>
                         </div>
                     </div>
                 </div>
             </LayoutAuth>
         </>
-    )
+    );
 }

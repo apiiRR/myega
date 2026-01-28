@@ -56,5 +56,17 @@ class PermissionsTableSeeder extends Seeder
         //permission settings
         Permission::create(['name' => 'settings.index', 'guard_name' => 'web']);
         Permission::create(['name' => 'settings.update', 'guard_name' => 'web']);
+
+        //permission directorates
+        Permission::create(['name' => 'directorates.index', 'guard_name' => 'web']);
+        Permission::create(['name' => 'directorates.create', 'guard_name' => 'web']);
+        Permission::create(['name' => 'directorates.edit', 'guard_name' => 'web']);
+        Permission::create(['name' => 'directorates.delete', 'guard_name' => 'web']);
+
+        //permission divisions
+        Permission::create(['name' => 'divisions.index', 'guard_name' => 'web']);
+        Permission::create(['name' => 'divisions.create', 'guard_name' => 'web']);
+        Permission::create(['name' => 'divisions.edit', 'guard_name' => 'web']);
+        Permission::create(['name' => 'divisions.delete', 'guard_name' => 'web']);
     }
 }

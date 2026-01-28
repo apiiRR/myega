@@ -76,14 +76,17 @@ class UserController extends Controller implements HasMiddleware
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
+            'nip'     => 'required|string|max:255',
+            'username'     => 'required|string|max:255',
             'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8',
             'roles'    => 'required|array',
             'roles.*'  => 'exists:roles,id',
         ]);
 
         $user = User::create([
+            'nip'     => $request->nip,
+            'username'     => $request->username,
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
@@ -124,14 +127,17 @@ class UserController extends Controller implements HasMiddleware
     public function update(Request $request, User $user): RedirectResponse
     {
         $request->validate([
+            'nip'     => 'required|string|max:255',
+            'username'     => 'required|string|max:255',
             'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email,' . $user->id,
             'password' => 'nullable|min:8',
             'roles'    => 'required|array',
             'roles.*'  => 'exists:roles,id',
         ]);
 
         $user->update([
+            'nip'  => $request->nip,
+            'username' => $request->username,
             'name'  => $request->name,
             'email' => $request->email,
         ]);

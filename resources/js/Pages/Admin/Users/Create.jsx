@@ -11,12 +11,13 @@ import { Save } from "lucide-react";
 import PageHeader from "@/Shared/PageHeader";
 
 export default function UsersCreate() {
-
     // roles dari controller
     const { roles } = usePage().props;
 
     // useForm untuk mengelola form data
     const { data, setData, post, processing, errors } = useForm({
+        nip: "",
+        username: "",
         name: "",
         email: "",
         password: "",
@@ -26,10 +27,10 @@ export default function UsersCreate() {
     // fungsi toggleRole
     const toggleRole = (id) => {
         setData(
-            'roles',
+            "roles",
             data.roles.includes(id)
-                ? data.roles.filter(item => item !== id)
-                : [...data.roles, id]
+                ? data.roles.filter((item) => item !== id)
+                : [...data.roles, id],
         );
     };
 
@@ -45,7 +46,6 @@ export default function UsersCreate() {
         <>
             <Head title={`Tambah User - ${import.meta.env.VITE_APP_NAME}`} />
             <LayoutAdmin>
-
                 {/* Header */}
                 <div className="mb-8">
                     <PageHeader
@@ -56,9 +56,49 @@ export default function UsersCreate() {
 
                 {/* Card */}
                 <div className="p-6 bg-white rounded-xl shadow-sm">
-
                     <form onSubmit={handleSubmit}>
                         <div className="space-y-6">
+                            {/* Name */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    NIP
+                                </label>
+                                <input
+                                    type="text"
+                                    value={data.nip}
+                                    onChange={(e) =>
+                                        setData("nip", e.target.value)
+                                    }
+                                    className={`w-full px-4 py-2 border rounded-lg ${errors.nip ? "border-red-500" : "border-gray-300"}`}
+                                    placeholder="Nomor Induk Pegawai"
+                                />
+                                {errors.nip && (
+                                    <p className="mt-1 text-sm text-red-600">
+                                        {errors.nip}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* Name */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    Username
+                                </label>
+                                <input
+                                    type="text"
+                                    value={data.username}
+                                    onChange={(e) =>
+                                        setData("username", e.target.value)
+                                    }
+                                    className={`w-full px-4 py-2 border rounded-lg ${errors.username ? "border-red-500" : "border-gray-300"}`}
+                                    placeholder="Username"
+                                />
+                                {errors.username && (
+                                    <p className="mt-1 text-sm text-red-600">
+                                        {errors.username}
+                                    </p>
+                                )}
+                            </div>
 
                             {/* Name */}
                             <div>
@@ -68,8 +108,10 @@ export default function UsersCreate() {
                                 <input
                                     type="text"
                                     value={data.name}
-                                    onChange={(e) => setData('name', e.target.value)}
-                                    className={`w-full px-4 py-2 border rounded-lg ${errors.name ? 'border-red-500' : 'border-gray-300'}`}
+                                    onChange={(e) =>
+                                        setData("name", e.target.value)
+                                    }
+                                    className={`w-full px-4 py-2 border rounded-lg ${errors.name ? "border-red-500" : "border-gray-300"}`}
                                     placeholder="Nama lengkap"
                                 />
                                 {errors.name && (
@@ -87,8 +129,10 @@ export default function UsersCreate() {
                                 <input
                                     type="email"
                                     value={data.email}
-                                    onChange={(e) => setData('email', e.target.value)}
-                                    className={`w-full px-4 py-2 border rounded-lg ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
+                                    onChange={(e) =>
+                                        setData("email", e.target.value)
+                                    }
+                                    className={`w-full px-4 py-2 border rounded-lg ${errors.email ? "border-red-500" : "border-gray-300"}`}
                                     placeholder="email@example.com"
                                 />
                                 {errors.email && (
@@ -106,8 +150,10 @@ export default function UsersCreate() {
                                 <input
                                     type="password"
                                     value={data.password}
-                                    onChange={(e) => setData('password', e.target.value)}
-                                    className={`w-full px-4 py-2 border rounded-lg ${errors.password ? 'border-red-500' : 'border-gray-300'}`}
+                                    onChange={(e) =>
+                                        setData("password", e.target.value)
+                                    }
+                                    className={`w-full px-4 py-2 border rounded-lg ${errors.password ? "border-red-500" : "border-gray-300"}`}
                                     placeholder="Minimal 8 karakter"
                                 />
                                 {errors.password && (
@@ -124,15 +170,19 @@ export default function UsersCreate() {
                                 </label>
 
                                 <div className="grid grid-cols-1 gap-4">
-                                    {roles.map(role => (
+                                    {roles.map((role) => (
                                         <label
                                             key={role.id}
                                             className="flex items-center space-x-2 text-sm text-gray-700"
                                         >
                                             <input
                                                 type="checkbox"
-                                                checked={data.roles.includes(role.id)}
-                                                onChange={() => toggleRole(role.id)}
+                                                checked={data.roles.includes(
+                                                    role.id,
+                                                )}
+                                                onChange={() =>
+                                                    toggleRole(role.id)
+                                                }
                                                 className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                                             />
                                             <span>{role.name}</span>
@@ -146,7 +196,6 @@ export default function UsersCreate() {
                                     </p>
                                 )}
                             </div>
-
                         </div>
 
                         {/* Tombol Aksi */}
@@ -166,11 +215,8 @@ export default function UsersCreate() {
                                 {processing ? "Menyimpan..." : "Simpan"}
                             </button>
                         </div>
-
                     </form>
-
                 </div>
-
             </LayoutAdmin>
         </>
     );

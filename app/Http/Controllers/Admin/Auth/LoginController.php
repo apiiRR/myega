@@ -28,12 +28,12 @@ class LoginController extends Controller
     {
         // set validation
         $request->validate([
-            'email'     => 'required|email',
+            'username'     => 'required',
             'password'  => 'required',
         ]);
 
         // get email and password from request
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('username', 'password');
 
         // attempt to login
         if (auth()->attempt($credentials)) {
@@ -47,7 +47,7 @@ class LoginController extends Controller
 
         // if login fails
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'username' => 'The provided credentials do not match our records.',
         ]);
     }
 
