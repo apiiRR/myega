@@ -14,6 +14,8 @@ import {
     Key,
     Database,
     Shield,
+    PencilLine,
+    LibraryBig,
 } from "lucide-react";
 
 // Menu items dengan permission check
@@ -25,31 +27,45 @@ export const menuItems = [
         dropdown: [
             { 
                 name: "Master Surat", 
-                href: "/admin/letter-templates",
+                href: "/letter-templates",
                 icon: FileText,
                 description: "Kelola jenis-jenis surat",
                 permissions: ['letter-templates.index']
             },
-            // { 
-            //     name: "Data Penduduk", 
-            //     href: "/admin/residents",
-            //     icon: Users,
-            //     description: "Data warga desa",
-            //     permissions: ['residents.index']
-            // },
             {
                 name: "Directorates",
-                href: "/admin/directorates",
+                href: "/directorates",
                 icon: UserStar,
                 description: "Pengaturan direktorat",
                 permissions: ['directorates.index'],
             },
             {
                 name: "Divisions",
-                href: "/admin/divisions",
+                href: "/divisions",
                 icon: Users,
                 description: "Pengaturan divisi",
                 permissions: ['divisions.index'],
+            },
+        ],
+    },
+        {
+        name: "Buat",
+        icon: PencilLine,
+        permissions: [],
+        dropdown: [
+            { 
+                name: "Surat Masuk", 
+                href: "/letters",
+                icon: Inbox,
+                description: "Input surat dari external",
+                permissions: ['letters.index']
+            },
+            { 
+                name: "Buat Dari Template", 
+                href: "/letter-completeds",
+                icon: LibraryBig,
+                description: "Buat surat dari template",
+                permissions: ['letter-completeds.index']
             },
         ],
     },
@@ -58,25 +74,18 @@ export const menuItems = [
         icon: FileText,
         permissions: ['letters.index', 'letters-done.index'],
         dropdown: [
-            // { 
-            //     name: "Ajukan Surat Baru", 
-            //     href: "/admin/letters",
-            //     icon: MailPlus,
-            //     description: "Buat permohonan surat baru",
-            //     permissions: ['letter-templates.index']
-            // },
             { 
-                name: "Master Surat", 
-                href: "/admin/letter-templates",
-                icon: FileText,
-                description: "Kelola jenis-jenis surat",
-                permissions: ['letter-templates.index']
+                name: "Surat Masuk", 
+                href: "/letters",
+                icon: Inbox,
+                description: "Surat yang baru masuk",
+                permissions: ['letters.index']
             },
             { 
-                name: "Riwayat Surat", 
-                href: "/admin/letter-completeds",
+                name: "Surat Selesai", 
+                href: "/letter-completeds",
                 icon: CheckSquare,
-                description: "Riwayat semua surat",
+                description: "Surat yang telah selesai",
                 permissions: ['letter-completeds.index']
             },
         ],
@@ -88,28 +97,28 @@ export const menuItems = [
         dropdown: [
             { 
                 name: "Roles", 
-                href: "/admin/roles",
+                href: "/roles",
                 icon: Shield,
                 description: "Kelola peran pengguna",
                 permissions: ['roles.index']
             },
             { 
                 name: "Permissions", 
-                href: "/admin/permissions",
+                href: "/permissions",
                 icon: Key,
                 description: "Kelola izin akses",
                 permissions: ['permissions.index']
             },
             { 
                 name: "Users", 
-                href: "/admin/users",
+                href: "/users",
                 icon: Users,
                 description: "Kelola data pengguna",
                 permissions: ['users.index']
             },
             {
                 name: "Settings",
-                href: "/admin/settings",
+                href: "/settings",
                 icon: Settings,
                 description: "Pengaturan sistem aplikasi",
                 permissions: ['settings.index'],

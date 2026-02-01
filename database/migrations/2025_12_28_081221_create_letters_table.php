@@ -13,15 +13,14 @@ return new class extends Migration
     {
         Schema::create('letters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('letter_template_id')
+            $table->foreignId('letter_template_id')->nullable()
                 ->constrained('letter_templates');
 
-            $table->foreignId('resident_id')
-                ->constrained('residents');
+            $table->foreignId('user_id')
+                ->constrained('users');
 
-            $table->json('resident_snapshot');
-            $table->json('village_snapshot');
-            $table->json('official_snapshot');
+            $table->json('user_snapshot');
+            $table->json('destination_snapshot');
             $table->string('title');
             $table->string('letter_number')->unique()->nullable();
             $table->string('reference')->unique();
@@ -30,7 +29,6 @@ return new class extends Migration
                 'approved',
                 'rejected',
             ]);
-            $table->json('payload');
             $table->json('meta')->nullable();
             $table->timestamps();
         });

@@ -15,7 +15,7 @@ class LoginController extends Controller
     public function index()
     {
         // return inertia
-        return inertia('Admin/Auth/Login');
+        // return inertia('Admin/Auth/Login');
     }
     
     /**
@@ -42,7 +42,7 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             // redirect route dashboard
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         // if login fails
@@ -68,6 +68,6 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         // force redirect ke halaman login admin
-        return redirect()->to('/admin/login');
+        return redirect()->to('/');
     }
 }

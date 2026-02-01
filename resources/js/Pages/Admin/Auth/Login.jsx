@@ -25,7 +25,7 @@ export default function Login() {
         e.preventDefault();
 
         //fetch to login
-        post("/admin/login");
+        post("/login");
     };
 
     return (

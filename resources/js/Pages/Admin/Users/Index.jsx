@@ -47,27 +47,6 @@ export default function UsersIndex() {
 
                 {/* Card */}
                 <div className="p-6 bg-white rounded-xl shadow-sm">
-                    {/* Extra Action */}
-                    <div className="flex items-center gap-2 mb-3">
-                        {/* Export */}
-                        <a
-                            href="/admin/residents/export"
-                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100"
-                        >
-                            <Download className="w-4 h-4 mr-2" />
-                            Export Excel
-                        </a>
-
-                        {/* Import */}
-                        <Link
-                            href="/admin/residents/import"
-                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100"
-                        >
-                            <Upload className="w-4 h-4 mr-2" />
-                            Import Excel
-                        </Link>
-                    </div>
-
                     <Search URL={"/admin/users"} />
 
                     {/* Table */}

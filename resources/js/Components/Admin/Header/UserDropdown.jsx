@@ -1,3 +1,8 @@
+/* ============================================================
+   KODE LAMA: User Dropdown (Top Navigation)
+   (Dikomentari pada 2025-01-27 karena conversion ke Sidebar)
+   ============================================================ */
+/*
 // import Link dari Inertia
 import { Link } from "@inertiajs/react";
 
@@ -73,6 +78,81 @@ export default function UserDropdown({ auth, activeDropdown, toggleDropdown }) {
                         </div>
                     )}
                 </div>
+            </div>
+        </div>
+    );
+}
+*/
+
+/* ============================================================
+   KODE BARU: User Dropdown (Sidebar Layout)
+   ============================================================ */
+
+// import Link dari Inertia
+import { Link } from "@inertiajs/react";
+
+// import icons dari lucide react
+import { User, Settings, LogOut, ChevronUp } from "lucide-react";
+
+export default function UserDropdown({ auth, activeDropdown, toggleDropdown }) {
+    // User navigation
+    const userNavigation = [
+        {
+            name: "Sign out",
+            href: "/admin/logout",
+            method: "post",
+            icon: LogOut,
+        },
+    ];
+
+    return (
+        <div className="p-4">
+            <div className="relative">
+                {/* User Info with Toggle Button */}
+                <button
+                    onClick={() => toggleDropdown("user")}
+                    className="flex items-center w-full p-3 text-sm transition-all duration-200 bg-gray-50 rounded-xl hover:bg-gray-100 border border-gray-200"
+                >
+                    <div className="relative flex-shrink-0">
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-sm">
+                            <User className="w-5 h-5 text-white" />
+                        </div>
+                    </div>
+                    <div className="flex-1 ml-3 text-left">
+                        <p className="text-sm font-semibold text-gray-900 truncate">
+                            {auth.user.name}
+                        </p>
+                        <p className="text-xs text-gray-500 truncate">
+                            {auth.user.email}
+                        </p>
+                    </div>
+                    <ChevronUp
+                        className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${activeDropdown === "user" ? "rotate-180" : ""}`}
+                    />
+                </button>
+
+                {/* Dropdown Menu */}
+                {activeDropdown === "user" && (
+                    <div className="absolute bottom-full left-0 right-0 z-20 mb-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+                        <div className="py-1">
+                            {userNavigation.map((item) => (
+                                <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    method={item.method || "get"}
+                                    as="button"
+                                    onClick={() => toggleDropdown(null)}
+                                    className="flex items-center w-full px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-150 group"
+                                >
+                                    <item.icon className="w-4 h-4 mr-3 text-gray-400 group-hover:text-blue-600" />
+                                    <span className="font-medium">
+                                        {item.name}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );

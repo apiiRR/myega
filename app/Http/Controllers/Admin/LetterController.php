@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use Inertia\Inertia;
 use App\Models\Letter;
-use App\Models\LetterTemplate;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Routing\Controllers\Middleware;
@@ -19,7 +18,6 @@ class LetterController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(['permission:letters.index'], only: ['index']),
-            new Middleware(['permission:letters.create'], only: ['create', 'store']),
             new Middleware(['permission:letters.show'], only: ['show']),
             new Middleware(['permission:letters.edit'], only: ['update']),
         ];
@@ -32,40 +30,28 @@ class LetterController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        // $letters = Letter::query()
-        //     ->with(['resident', 'template'])
-        //     ->where('status', 'pending')
-        //     ->when(request()->q, fn ($q) =>
-        //         $q->where(function ($query) {
-        //             $search = request()->q;
-
-        //             $query->where('title', 'like', "%{$search}%")
-        //                 ->orWhereHas('resident', fn ($r) =>
-        //                     $r->where('name', 'like', "%{$search}%")
-        //                 )
-        //                 ->orWhereHas('template', fn ($t) =>
-        //                     $t->where('name', 'like', "%{$search}%")
-        //                 );
-        //         })
-        //     )
-        //     ->latest()
-        //     ->paginate(5)
-        //     ->withQueryString();
-
-        // return Inertia::render('Admin/Letters/Index', [
-        //     'letters' => $letters,
-        // ]);
-
-        $templates = LetterTemplate::query()
+        $letters = Letter::query()
+            ->with(['resident', 'template'])
+            ->where('status', 'pending')
             ->when(request()->q, fn ($q) =>
-                $q->where('name', 'like', '%' . request()->q . '%')
+                $q->where(function ($query) {
+                    $search = request()->q;
+
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhereHas('resident', fn ($r) =>
+                            $r->where('name', 'like', "%{$search}%")
+                        )
+                        ->orWhereHas('template', fn ($t) =>
+                            $t->where('name', 'like', "%{$search}%")
+                        );
+                })
             )
             ->latest()
             ->paginate(5)
             ->withQueryString();
 
         return Inertia::render('Admin/Letters/Index', [
-            'templates' => $templates,
+            'letters' => $letters,
         ]);
     }
 

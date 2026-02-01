@@ -48,30 +48,17 @@ export default function Header() {
 
                         <div className="ml-3">
                             <h1 className="text-md uppercase font-bold text-gray-900">
-                                Surat Desa {settings.village_name}
+                                MyEga
                             </h1>
                             <p className="text-xs text-gray-500 font-medium italic mt-0.5 hidden sm:block">
-                                Sistem Informasi Surat Desa
+                                Electronic Governance Archive
                             </p>
                         </div>
                     </Link>
 
                     {/* Desktop Menu */}
                     <DesktopMenu auth={auth} />
-
-                    {/* Mobile Menu Button */}
-                    <MobileMenuButton
-                        isMenuOpen={isMenuOpen}
-                        setIsMenuOpen={setIsMenuOpen}
-                    />
                 </div>
-
-                {/* Mobile Menu */}
-                <MobileMenu
-                    isMenuOpen={isMenuOpen}
-                    setIsMenuOpen={setIsMenuOpen}
-                    auth={auth}
-                />
             </div>
         </header>
     );
